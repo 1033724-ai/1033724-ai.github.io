@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <title>Solutions | London Earth Day</title>
+  <style>
+    :root {
+      --green: #126b45;
+      --lime: #b9d84a;
+      --cream: #f7f4e9;
+      --ink: #17352b;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--cream);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    header {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(280px, 380px) minmax(0, 1fr);
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px 24px;
+      padding: 16px 5%;
+      background: white;
+      border-bottom: 1px solid #dde3db;
+    }
+
+    .brand {
+      grid-column: 1;
+      grid-row: 1;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--green);
+      font-size: 20px;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      display: block;
+      object-fit: contain;
+      border-radius: 50%;
+      background: var(--lime);
+    }
+
+    nav {
+      grid-column: 1 / -1;
+      grid-row: 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px 22px;
+    }
+
+    .site-search {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      display: flex;
+      justify-self: center;
+      justify-content: center;
+      gap: 8px;
+      width: 85%;
+    }
+
+    .site-search input {
+      flex: 1;
+      width: 100%;
+      min-width: 0;
+      padding: 10px 12px;
+      border: 1px solid #aebcb3;
+      border-radius: 8px;
+      font: inherit;
+    }
+
+    .site-search button {
+      padding: 10px 16px;
+      border: 0;
+      border-radius: 8px;
+      background: var(--green);
+      color: white;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .site-search input:focus-visible, .site-search button:focus-visible {
+      outline: 3px solid var(--lime);
+      outline-offset: 2px;
+    }
+
+    .signup {
+      grid-column: 3;
+      grid-row: 1;
+      justify-self: end;
+    }
+
+    nav a {
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    nav a:hover, nav a.active { color: var(--green); }
+
+    .signup {
+      display: inline-block;
+      padding: 12px 18px;
+      border-radius: 8px;
+      background: var(--green);
+      color: white;
+      font-weight: 800;
+    }
+
+    .signup:hover { color: white; }
+
+    main {
+      min-height: calc(100vh - 120px);
+      display: grid;
+      place-items: center;
+      padding: 64px 7%;
+    }
+
+    .solution-layout {
+      width: min(1120px, 100%);
+      display: grid;
+      grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+      align-items: center;
+      gap: clamp(32px, 6vw, 72px);
+      padding: clamp(28px, 5vw, 60px);
+      border-radius: 14px;
+      background: linear-gradient(135deg, #eef4dc 0%, #dfeef0 100%);
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--green);
+      font-size: .9rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0 0 18px;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      line-height: .98;
+      letter-spacing: -3px;
+    }
+
+    .solution-copy p:not(.eyebrow) {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.65;
+    }
+
+    .solution-images {
+      height: 390px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 12px;
+      filter: drop-shadow(0 12px 18px rgba(30, 70, 55, .12));
+    }
+
+    .solution-images img {
+      width: 100%;
+      height: 100%;
+      min-width: 0;
+      display: block;
+      object-fit: cover;
+      border: 3px solid white;
+    }
+
+    .solution-images img:first-child {
+      grid-column: 1;
+      grid-row: 1 / span 2;
+      clip-path: polygon(0 50%, 100% 0, 100% 100%);
+    }
+
+    .solution-images img:nth-child(2) {
+      grid-column: 2;
+      grid-row: 1;
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    }
+
+    .solution-images img:nth-child(3) {
+      grid-column: 2;
+      grid-row: 2;
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    }
+
+    footer {
+      padding: 25px;
+      background: #153e31;
+      color: #dfe9e4;
+      text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      header { grid-template-columns: minmax(0, 1fr) auto; align-items: flex-start; }
+      .brand { grid-column: 1; grid-row: 1; }
+      .signup { grid-column: 2; grid-row: 1; }
+      .site-search { grid-column: 1 / -1; grid-row: 2; justify-content: center; }
+      nav { grid-column: 1 / -1; grid-row: 3; justify-content: flex-start; }
+      main { min-height: auto; padding: 44px 5%; }
+      .solution-layout { grid-template-columns: 1fr; gap: 32px; }
+      .solution-images { width: min(600px, 100%); margin: 0 auto; }
+    }
+
+    @media (max-width: 560px) {
+      nav { gap: 10px 16px; }
+      main { padding: 28px 4%; }
+      .solution-layout { padding: 26px 20px; }
+      h1 { letter-spacing: -2px; }
+      .solution-images { height: 270px; gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="home.page.html" aria-label="London Earth Day home">
+      <img class="brand-mark" src="images/london-earth-day-logo.svg" alt="">
+      <span>London Earth Day</span>
+    </a>
+    <form class="site-search" action="https://www.google.com/search" method="get" role="search">
+      <input type="search" name="q" placeholder="Search environmental topics..." aria-label="Search the web for environmental topics" required>
+      <button type="submit">Search</button>
+    </form>
+    <a class="signup" href="signup.com/index.html">Sign up</a>
+    <nav aria-label="Main navigation">
+      <a href="home.page.html">Home</a>
+      <a href="environment.page.html">Environment</a>
+      <a class="active" href="solutions.html" aria-current="page">Solutions</a>
+      <a href="event.page.html">Events</a>
+      <a href="donate.page.html">Donate</a>
+      <a href="contact.page.html">Contact</a>
+      <a href="help.page.html">Help</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="solution-layout" aria-labelledby="page-title">
+      <div class="solution-copy">
+        <p class="eyebrow">Small changes, lasting impact</p>
+        <h1 id="page-title">Simple solutions for a greener London</h1>
+        <p>
+          Protecting the planet can start with everyday choices. Use less single-use plastic,
+          save water and energy, walk or cycle for shorter journeys, and take part in local
+          clean-ups. When we make these changes together, we help keep London's parks, rivers,
+          and neighbourhoods healthy for everyone.
+        </p>
+      </div>
+      <div class="solution-images" role="group" aria-label="Three images arranged as an arrow pointing to the solutions">
+        <img src="images/london-park.svg" alt="A green London park">
+        <img src="images/river-care.svg" alt="A clean river among green banks">
+        <img src="images/earth-care.svg" alt="Hands caring for the Earth">
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2026 London Earth Day · People and planet, together</footer>
+</body>
+</html>

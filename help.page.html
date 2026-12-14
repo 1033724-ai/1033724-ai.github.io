@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <title>Help | London Earth Day</title>
+  <style>
+    :root {
+      --green: #126b45;
+      --lime: #b9d84a;
+      --cream: #f7f4e9;
+      --ink: #17352b;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--cream);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    header {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(280px, 380px) minmax(0, 1fr);
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px 24px;
+      padding: 16px 5%;
+      background: white;
+      border-bottom: 1px solid #dde3db;
+    }
+
+    .brand {
+      grid-column: 1;
+      grid-row: 1;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--green);
+      font-size: 20px;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      display: block;
+      object-fit: contain;
+      border-radius: 50%;
+      background: var(--lime);
+    }
+
+    nav {
+      grid-column: 1 / -1;
+      grid-row: 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px 22px;
+    }
+
+    .site-search { grid-column: 1 / -1; grid-row: 2; display: flex; justify-self: center; justify-content: center; gap: 8px; width: 85%; }
+    .site-search input { flex: 1; width: 100%; min-width: 0; padding: 10px 12px; border: 1px solid #aebcb3; border-radius: 8px; font: inherit; }
+    .site-search button { padding: 10px 16px; border: 0; border-radius: 8px; background: var(--green); color: white; font: inherit; font-weight: 700; cursor: pointer; }
+    .site-search input:focus-visible, .site-search button:focus-visible { outline: 3px solid var(--lime); outline-offset: 2px; }
+    .signup { grid-column: 3; grid-row: 1; justify-self: end; }
+
+    nav a {
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    nav a:hover, nav a.active { color: var(--green); }
+
+    .signup {
+      display: inline-block;
+      padding: 12px 18px;
+      border-radius: 8px;
+      background: var(--green);
+      color: white;
+      font-weight: 800;
+    }
+
+    .signup:hover { color: white; }
+
+    main {
+      width: min(1050px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 56px 0 72px;
+    }
+
+    .intro {
+      margin-bottom: 30px;
+      padding: clamp(28px, 5vw, 52px);
+      border-radius: 14px;
+      background: linear-gradient(135deg, #eef4dc 0%, #dfeef0 100%);
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--green);
+      font-size: .9rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      line-height: 1;
+      letter-spacing: -2px;
+    }
+
+    .intro > p:last-child {
+      max-width: 720px;
+      margin: 0;
+      color: #4f6258;
+      font-size: 18px;
+      line-height: 1.65;
+    }
+
+    .guides {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .guide {
+      min-width: 0;
+      padding: 30px;
+      border: 1px solid #e1e5db;
+      border-radius: 14px;
+      background: white;
+      box-shadow: 0 8px 22px rgba(30, 70, 55, .06);
+    }
+
+    .guide h2 {
+      margin: 0 0 12px;
+      font-size: 26px;
+    }
+
+    .guide-intro {
+      margin: 0 0 20px;
+      color: #5b6863;
+      line-height: 1.6;
+    }
+
+    ol {
+      display: grid;
+      gap: 14px;
+      margin: 0 0 24px;
+      padding-left: 24px;
+      line-height: 1.55;
+    }
+
+    li { padding-left: 4px; }
+
+    .guide-link {
+      display: inline-block;
+      padding: 13px 18px;
+      border-radius: 8px;
+      background: var(--green);
+      color: white;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .guide-link:hover { background: #0e5738; }
+
+    .note {
+      margin: 18px 0 0;
+      padding: 13px 15px;
+      border-left: 4px solid var(--lime);
+      background: #f7f8f1;
+      color: #4f6258;
+      font-size: .92rem;
+      line-height: 1.55;
+    }
+
+    footer {
+      padding: 25px;
+      background: #153e31;
+      color: #dfe9e4;
+      text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      header { grid-template-columns: minmax(0, 1fr) auto; align-items: flex-start; }
+      .brand { grid-column: 1; grid-row: 1; }
+      .signup { grid-column: 2; grid-row: 1; }
+      .site-search { grid-column: 1 / -1; grid-row: 2; justify-content: center; }
+      nav { grid-column: 1 / -1; grid-row: 3; justify-content: flex-start; }
+    }
+
+    @media (max-width: 700px) {
+      main { padding: 36px 0 48px; }
+      .guides { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 560px) {
+      nav { gap: 10px 16px; }
+      main { width: calc(100% - 32px); }
+      .guide { padding: 26px 20px; }
+      h1 { letter-spacing: -1px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="home.page.html" aria-label="London Earth Day home">
+      <img class="brand-mark" src="images/london-earth-day-logo.svg" alt="">
+      <span>London Earth Day</span>
+    </a>
+    <form class="site-search" action="https://www.google.com/search" method="get" role="search">
+      <input type="search" name="q" placeholder="Search environmental topics..." aria-label="Search the web for environmental topics" required>
+      <button type="submit">Search</button>
+    </form>
+    <a class="signup" href="signup.com/index.html">Sign up</a>
+    <nav aria-label="Main navigation">
+      <a href="home.page.html">Home</a>
+      <a href="environment.page.html">Environment</a>
+      <a href="solutions.html">Solutions</a>
+      <a href="event.page.html">Events</a>
+      <a href="donate.page.html">Donate</a>
+      <a href="contact.page.html">Contact</a>
+      <a class="active" href="help.page.html" aria-current="page">Help</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">Here to help</p>
+      <h1 id="page-title">Get started with London Earth Day</h1>
+      <p>Follow these simple steps to sign up and support a charity working to protect people and the planet.</p>
+    </section>
+
+    <div class="guides">
+      <section class="guide" aria-labelledby="signup-title">
+        <h2 id="signup-title">How to sign up</h2>
+        <p class="guide-intro">Create your London Earth Day account in a few steps:</p>
+        <ol>
+          <li>Choose <strong>Sign up</strong> to open the account form.</li>
+          <li>Enter an email address, phone number, or both. These contact details are optional.</li>
+          <li>Choose a password with at least 8 characters.</li>
+          <li>Select <strong>Create account</strong> to submit the form.</li>
+        </ol>
+        <a class="guide-link" href="signup.com/index.html">Go to sign up</a>
+        <p class="note">The sign-up form is currently a preview and does not create or save an account.</p>
+      </section>
+
+      <section class="guide" aria-labelledby="donate-title">
+        <h2 id="donate-title">How to donate to charity</h2>
+        <p class="guide-intro">You can support Friends of the Earth through the donation page:</p>
+        <ol>
+          <li>Open the <strong>Donate</strong> page using the button below or the menu.</li>
+          <li>Read about Friends of the Earth and its work.</li>
+          <li>Select <strong>Donate to Friends of the Earth</strong> to visit the charity's website.</li>
+          <li>On their website, choose a donation amount and follow their instructions to complete your donation.</li>
+        </ol>
+        <a class="guide-link" href="donate.page.html">Go to the Donate page</a>
+        <p class="note">Donations are completed on the Friends of the Earth website, not on this site.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer>© 2026 London Earth Day · People and planet, together</footer>
+</body>
+</html>

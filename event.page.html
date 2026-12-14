@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <title>Events | London Earth Day</title>
+  <style>
+    :root {
+      --green: #126b45;
+      --lime: #b9d84a;
+      --cream: #f7f4e9;
+      --ink: #17352b;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--cream);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    header {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(280px, 380px) minmax(0, 1fr);
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px 24px;
+      padding: 16px 5%;
+      background: white;
+      border-bottom: 1px solid #dde3db;
+    }
+
+    .brand {
+      grid-column: 1;
+      grid-row: 1;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--green);
+      font-size: 20px;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      display: block;
+      object-fit: contain;
+      border-radius: 50%;
+      background: var(--lime);
+    }
+
+    nav {
+      grid-column: 1 / -1;
+      grid-row: 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px 22px;
+    }
+
+    .site-search { grid-column: 1 / -1; grid-row: 2; display: flex; justify-self: center; justify-content: center; gap: 8px; width: 85%; }
+    .site-search input { flex: 1; width: 100%; min-width: 0; padding: 10px 12px; border: 1px solid #aebcb3; border-radius: 8px; font: inherit; }
+    .site-search button { padding: 10px 16px; border: 0; border-radius: 8px; background: var(--green); color: white; font: inherit; font-weight: 700; cursor: pointer; }
+    .site-search input:focus-visible, .site-search button:focus-visible { outline: 3px solid var(--lime); outline-offset: 2px; }
+    .signup { grid-column: 3; grid-row: 1; justify-self: end; }
+
+    nav a {
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    nav a:hover, nav a.active { color: var(--green); }
+
+    .signup {
+      display: inline-block;
+      padding: 12px 18px;
+      border-radius: 8px;
+      background: var(--green);
+      color: white;
+      font-weight: 800;
+    }
+
+    .signup:hover { color: white; }
+
+    main {
+      width: min(1200px, 90%);
+      margin: 0 auto;
+      padding: 54px 0 76px;
+    }
+
+    .events-intro {
+      max-width: 760px;
+      margin: 0 auto 36px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--green);
+      font-size: .9rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      line-height: 1;
+      letter-spacing: -2px;
+    }
+
+    .events-intro > p:last-child {
+      margin: 0;
+      color: #5b6863;
+      font-size: 17px;
+      line-height: 1.65;
+    }
+
+    .event-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: stretch;
+      gap: 20px;
+    }
+
+    .event-card {
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid #e1e5db;
+      border-radius: 14px;
+      background: white;
+      box-shadow: 0 8px 22px rgba(30, 70, 55, .06);
+    }
+
+    .event-card img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+    }
+
+    .event-content {
+      flex: 1;
+      padding: 22px;
+    }
+
+    .event-type {
+      margin: 0 0 8px;
+      color: var(--green);
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin: 0 0 16px;
+      font-size: 24px;
+    }
+
+    .event-content p:not(.event-type) {
+      margin: 0 0 12px;
+      color: #5b6863;
+      line-height: 1.55;
+    }
+
+    .event-content p:last-child { margin-bottom: 0; }
+    .event-content strong { color: var(--ink); }
+
+    footer {
+      padding: 25px;
+      background: #153e31;
+      color: #dfe9e4;
+      text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      header { grid-template-columns: minmax(0, 1fr) auto; align-items: flex-start; }
+      .brand { grid-column: 1; grid-row: 1; }
+      .signup { grid-column: 2; grid-row: 1; }
+      .site-search { grid-column: 1 / -1; grid-row: 2; justify-content: center; }
+      nav { grid-column: 1 / -1; grid-row: 3; justify-content: flex-start; }
+      main { width: min(760px, 90%); padding-top: 42px; }
+      .event-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 600px) {
+      nav { gap: 10px 16px; }
+      main { width: min(420px, 90%); padding: 34px 0 52px; }
+      .events-intro { margin-bottom: 26px; }
+      .event-grid { grid-template-columns: 1fr; gap: 16px; }
+      .event-content { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="home.page.html" aria-label="London Earth Day home">
+      <img class="brand-mark" src="images/london-earth-day-logo.svg" alt="">
+      <span>London Earth Day</span>
+    </a>
+    <form class="site-search" action="https://www.google.com/search" method="get" role="search">
+      <input type="search" name="q" placeholder="Search environmental topics..." aria-label="Search the web for environmental topics" required>
+      <button type="submit">Search</button>
+    </form>
+    <a class="signup" href="signup.com/index.html">Sign up</a>
+    <nav aria-label="Main navigation">
+      <a href="home.page.html">Home</a>
+      <a href="environment.page.html">Environment</a>
+      <a href="solutions.html">Solutions</a>
+      <a class="active" href="event.page.html" aria-current="page">Events</a>
+      <a href="donate.page.html">Donate</a>
+      <a href="contact.page.html">Contact</a>
+      <a href="help.page.html">Help</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="events-intro" aria-labelledby="page-title">
+      <p class="eyebrow">Together for our planet</p>
+      <h1 id="page-title">Join a local Earth Day event</h1>
+      <p>Meet your community, care for London's natural spaces, and make a positive difference through simple shared action.</p>
+    </section>
+
+    <section class="event-grid" aria-label="Community environmental events">
+      <article class="event-card">
+        <img src="https://media.timeout.com/images/101645823/1920/1080/image.jpg" alt="Park landscape at Regent's Park">
+        <div class="event-content">
+          <p class="event-type">Community nature event</p>
+          <h2>Park clean-up</h2>
+          <p><strong>Location:</strong> Regent's Park</p>
+          <p><strong>Who it's for:</strong> Neighbours, families, and anyone who enjoys local parks.</p>
+          <p><strong>Why we do it for Earth:</strong> Removing litter protects wildlife, keeps plastic out of waterways, and makes shared green spaces healthier.</p>
+        </div>
+      </article>
+
+      <article class="event-card">
+        <img src="https://www.londonslostrivers.com/uploads/5/6/0/3/5603187/tyburn-9.jpeg" alt="The River Wandle">
+        <div class="event-content">
+          <p class="event-type">Waterway conservation</p>
+          <h2>River care day</h2>
+          <p><strong>Location:</strong> River Wandle</p>
+          <p><strong>Who it's for:</strong> Volunteers who want to care for local rivers, canals, and their wildlife.</p>
+          <p><strong>Why we do it for Earth:</strong> Caring for riverbanks and clearing rubbish helps keep water clean and creates safer habitats for plants and animals.</p>
+        </div>
+      </article>
+
+      <article class="event-card">
+        <img src="images/earth-care.svg" alt="Hands caring for the Earth">
+        <div class="event-content">
+          <p class="event-type">Greener neighbourhoods</p>
+          <h2>Community tree planting</h2>
+          <p><strong>Location:</strong> 167 - 169 Great Portland Street</p>
+          <p><strong>Who it's for:</strong> Residents, schools, and community groups who want to grow greener streets.</p>
+          <p><strong>Why we do it for Earth:</strong> Planting suitable trees supports urban wildlife, stores carbon, and brings shade and cleaner air to neighbourhoods.</p>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer>© 2026 London Earth Day · People and planet, together</footer>
+</body>
+</html>

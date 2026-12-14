@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900" role="img" aria-labelledby="title description">
+	<title id="title">London Earth Day — eight-page website map</title>
+	<desc id="description">A sitemap showing the home page and seven supporting pages for a London Earth Day website.</desc>
+	<defs>
+		<linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+			<stop offset="0" stop-color="#f2f8e9"/>
+			<stop offset="1" stop-color="#e3f2ed"/>
+		</linearGradient>
+		<linearGradient id="hero" x1="0" y1="0" x2="1" y2="1">
+			<stop offset="0" stop-color="#18684f"/>
+			<stop offset="1" stop-color="#217d64"/>
+		</linearGradient>
+		<filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+			<feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#194b3d" flood-opacity=".12"/>
+		</filter>
+		<style>
+			text { font-family: Arial, Helvetica, sans-serif; }
+			.connector { fill: none; stroke: #8cb4a2; stroke-width: 3; }
+			.card { fill: #fff; stroke: #d7e8dd; stroke-width: 1.5; }
+			.card-title { fill: #183c32; font-size: 19px; font-weight: 700; }
+			.card-copy { fill: #60756b; font-size: 13px; }
+			.number { fill: #fff; font-size: 13px; font-weight: 700; text-anchor: middle; }
+		</style>
+	</defs>
+
+	<rect width="1400" height="900" fill="url(#background)"/>
+	<circle cx="1290" cy="110" r="120" fill="#d5e9d3" opacity=".55"/>
+	<circle cx="80" cy="800" r="150" fill="#d5e9d3" opacity=".4"/>
+
+	<text x="700" y="66" text-anchor="middle" fill="#174d3c" font-size="14" font-weight="700" letter-spacing="3">LONDON · PEOPLE · PLANET</text>
+	<text x="700" y="112" text-anchor="middle" fill="#173f32" font-size="36" font-weight="700">Earth Day website</text>
+	<text x="700" y="143" text-anchor="middle" fill="#60756b" font-size="16">A connected eight-page journey to a greener London</text>
+
+	<!-- Sitemap connectors -->
+	<path class="connector" d="M700 279 V333 M180 333 H1220 M180 333 V381 M527 333 V381 M873 333 V381 M1220 333 V381"/>
+	<path class="connector" d="M180 333 V570 M180 570 H1220 M180 570 V619 M527 570 V619 M873 570 V619 M1220 570 V619"/>
+
+	<!-- Homepage -->
+	<g filter="url(#shadow)">
+		<rect x="475" y="180" width="450" height="100" rx="20" fill="url(#hero)"/>
+		<circle cx="516" cy="230" r="22" fill="#a9d77c"/>
+		<path d="M506 234c2-13 12-19 22-18-1 11-7 20-20 21m8-3 10-12" fill="none" stroke="#145b45" stroke-width="2.5" stroke-linecap="round"/>
+		<text x="554" y="222" fill="#d4edbd" font-size="12" font-weight="700" letter-spacing="1.5">PAGE 01 · START HERE</text>
+		<text x="554" y="251" fill="#fff" font-size="24" font-weight="700">Home</text>
+		<text x="865" y="239" text-anchor="end" fill="#e2f1e5" font-size="14">Discover Earth Day in London</text>
+	</g>
+
+	<!-- Supporting pages -->
+	<g filter="url(#shadow)">
+		<rect class="card" x="45" y="381" width="270" height="150" rx="16"/>
+		<circle cx="77" cy="414" r="18" fill="#4c9a70"/><text class="number" x="77" y="419">02</text>
+		<text class="card-title" x="69" y="462">London nature</text>
+		<text class="card-copy" x="69" y="489">Parks, rivers and urban wildlife</text>
+		<text class="card-copy" x="69" y="510">worth protecting.</text>
+	</g>
+	<g filter="url(#shadow)">
+		<rect class="card" x="392" y="381" width="270" height="150" rx="16"/>
+		<circle cx="424" cy="414" r="18" fill="#e7a943"/><text class="number" x="424" y="419">03</text>
+		<text class="card-title" x="416" y="462">Events</text>
+		<text class="card-copy" x="416" y="489">Find local clean-ups, walks</text>
+		<text class="card-copy" x="416" y="510">and community celebrations.</text>
+	</g>
+	<g filter="url(#shadow)">
+		<rect class="card" x="738" y="381" width="270" height="150" rx="16"/>
+		<circle cx="770" cy="414" r="18" fill="#d96b52"/><text class="number" x="770" y="419">04</text>
+		<text class="card-title" x="762" y="462">Get involved</text>
+		<text class="card-copy" x="762" y="489">Small actions and volunteering</text>
+		<text class="card-copy" x="762" y="510">make a big local difference.</text>
+	</g>
+	<g filter="url(#shadow)">
+		<rect class="card" x="1085" y="381" width="270" height="150" rx="16"/>
+		<circle cx="1117" cy="414" r="18" fill="#668fbd"/><text class="number" x="1117" y="419">05</text>
+		<text class="card-title" x="1109" y="462">Greener travel</text>
+		<text class="card-copy" x="1109" y="489">Explore London by foot, bike</text>
+		<text class="card-copy" x="1109" y="510">and public transport.</text>
+	</g>
+	<g filter="url(#shadow)">
+		<rect class="card" x="45" y="619" width="270" height="150" rx="16"/>
+		<circle cx="77" cy="652" r="18" fill="#8b71b2"/><text class="number" x="77" y="657">06</text>
+		<text class="card-title" x="69" y="700">Reduce &amp; reuse</text>
+		<text class="card-copy" x="69" y="727">Practical ideas for less waste</text>
+		<text class="card-copy" x="69" y="748">at home and in the city.</text>
+	</g>
+	<g filter="url(#shadow)">
+		<rect class="card" x="392" y="619" width="270" height="150" rx="16"/>
+		<circle cx="424" cy="652" r="18" fill="#4c9a70"/><text class="number" x="424" y="657">07</text>
+		<text class="card-title" x="416" y="700">Schools &amp; resources</text>
+		<text class="card-copy" x="416" y="727">Activities and learning for</text>
+		<text class="card-copy" x="416" y="748">young Londoners.</text>
+	</g>
+	<g filter="url(#shadow)">
+		<rect class="card" x="738" y="619" width="270" height="150" rx="16"/>
+		<circle cx="770" cy="652" r="18" fill="#e7a943"/><text class="number" x="770" y="657">08</text>
+		<text class="card-title" x="762" y="700">About Earth Day</text>
+		<text class="card-copy" x="762" y="727">The story, purpose and people</text>
+		<text class="card-copy" x="762" y="748">behind the global movement.</text>
+	</g>
+	<g filter="url(#shadow)">
+		<rect class="card" x="1085" y="619" width="270" height="150" rx="16"/>
+		<circle cx="1117" cy="652" r="18" fill="#d96b52"/><text class="number" x="1117" y="657">09</text>
+		<text class="card-title" x="1109" y="700">Contact &amp; partners</text>
+		<text class="card-copy" x="1109" y="727">Connect with local groups</text>
+		<text class="card-copy" x="1109" y="748">and share your ideas.</text>
+	</g>
+
+	<text x="700" y="839" text-anchor="middle" fill="#527466" font-size="13">One city, many ways to care for our shared home.</text>
+</svg>

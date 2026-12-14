@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <title>Donate | London Earth Day</title>
+  <style>
+    :root {
+      --green: #126b45;
+      --lime: #b9d84a;
+      --cream: #f7f4e9;
+      --ink: #17352b;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--cream);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    header {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(280px, 380px) minmax(0, 1fr);
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px 24px;
+      padding: 16px 5%;
+      background: white;
+      border-bottom: 1px solid #dde3db;
+    }
+
+    .brand {
+      grid-column: 1;
+      grid-row: 1;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--green);
+      font-size: 20px;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      display: block;
+      object-fit: contain;
+      border-radius: 50%;
+      background: var(--lime);
+    }
+
+    nav {
+      grid-column: 1 / -1;
+      grid-row: 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px 22px;
+    }
+
+    .site-search { grid-column: 1 / -1; grid-row: 2; display: flex; justify-self: center; justify-content: center; gap: 8px; width: 85%; }
+    .site-search input { flex: 1; width: 100%; min-width: 0; padding: 10px 12px; border: 1px solid #aebcb3; border-radius: 8px; font: inherit; }
+    .site-search button { padding: 10px 16px; border: 0; border-radius: 8px; background: var(--green); color: white; font: inherit; font-weight: 700; cursor: pointer; }
+    .site-search input:focus-visible, .site-search button:focus-visible { outline: 3px solid var(--lime); outline-offset: 2px; }
+    .signup { grid-column: 3; grid-row: 1; justify-self: end; }
+
+    nav a {
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    nav a:hover, nav a.active { color: var(--green); }
+
+    .signup {
+      display: inline-block;
+      padding: 12px 18px;
+      border-radius: 8px;
+      background: var(--green);
+      color: white;
+      font-weight: 800;
+    }
+
+    .signup:hover { color: white; }
+
+    main {
+      min-height: calc(100vh - 120px);
+      display: grid;
+      place-items: center;
+      padding: 64px 7%;
+    }
+
+    .donation-hero {
+      width: min(1280px, 100%);
+      min-height: 430px;
+      display: grid;
+      grid-template-columns: minmax(0, .85fr) minmax(300px, 1.1fr) minmax(270px, .9fr);
+      align-items: center;
+      gap: 32px;
+      padding: 48px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #eef4dc 0%, #dfeef0 100%);
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--green);
+      font-size: .9rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 600px;
+      margin: 0 0 18px;
+      font-size: clamp(2.8rem, 5vw, 4.5rem);
+      line-height: .98;
+      letter-spacing: -3px;
+    }
+
+    .donation-copy > p:last-child {
+      max-width: 550px;
+      margin: 0;
+      color: #4f6258;
+      font-size: 18px;
+      line-height: 1.65;
+    }
+
+    .video-column { min-width: 0; }
+
+    .video-frame {
+      overflow: hidden;
+      border: 1px solid #e1e5db;
+      border-radius: 14px;
+      background: white;
+      box-shadow: 0 12px 30px rgba(30, 70, 55, .1);
+    }
+
+    .video-frame iframe {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: 0;
+    }
+
+    .video-summary {
+      padding: 18px 4px 0;
+    }
+
+    .video-summary h2 {
+      margin: 0 0 8px;
+      font-size: 20px;
+    }
+
+    .video-summary p {
+      margin: 0;
+      color: #4f6258;
+      font-size: .95rem;
+      line-height: 1.55;
+    }
+
+    .donation-card {
+      padding: 26px;
+      border: 1px solid #e1e5db;
+      border-radius: 14px;
+      background: white;
+      box-shadow: 0 12px 30px rgba(30, 70, 55, .1);
+      text-align: center;
+    }
+
+    .charity-icon {
+      width: 64px;
+      height: 64px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      background: #dff2f2;
+      font-size: 32px;
+    }
+
+    .charity-name {
+      margin: 0 0 8px;
+      color: var(--green);
+      font-size: .85rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 26px;
+    }
+
+    .donation-card > p:not(.charity-name, .external-note) {
+      margin: 0 0 22px;
+      color: #5b6863;
+      line-height: 1.55;
+    }
+
+    .donate-button {
+      display: inline-block;
+      width: 100%;
+      padding: 15px 20px;
+      border-radius: 8px;
+      background: var(--green);
+      color: white;
+      font-weight: 800;
+      text-decoration: none;
+      transition: background .2s ease, transform .2s ease;
+    }
+
+    .donate-button:hover {
+      background: #0e5738;
+      transform: translateY(-2px);
+    }
+
+    .external-note {
+      margin: 14px 0 0;
+      color: #68756f;
+      font-size: .85rem;
+      line-height: 1.45;
+    }
+
+    footer {
+      padding: 25px;
+      background: #153e31;
+      color: #dfe9e4;
+      text-align: center;
+    }
+
+    @media (max-width: 1150px) {
+      .donation-hero { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .donation-copy { grid-column: 1 / -1; }
+      .video-column { grid-column: 1; }
+      .donation-card { grid-column: 2; width: 100%; }
+    }
+
+    @media (max-width: 900px) {
+      header { grid-template-columns: minmax(0, 1fr) auto; align-items: flex-start; }
+      .brand { grid-column: 1; grid-row: 1; }
+      .signup { grid-column: 2; grid-row: 1; }
+      .site-search { grid-column: 1 / -1; grid-row: 2; justify-content: center; }
+      nav { grid-column: 1 / -1; grid-row: 3; justify-content: flex-start; }
+      main { min-height: auto; padding: 44px 5%; }
+      .donation-hero { gap: 28px; }
+    }
+
+    @media (max-width: 700px) {
+      .donation-hero { grid-template-columns: 1fr; }
+      .donation-copy, .video-column, .donation-card { grid-column: 1; }
+      .donation-card { width: min(460px, 100%); margin: 0 auto; }
+    }
+
+    @media (max-width: 560px) {
+      nav { gap: 10px 16px; }
+      main { padding: 28px 4%; }
+      .donation-hero { min-height: auto; padding: 28px 20px; }
+      h1 { letter-spacing: -2px; }
+      .donation-card { padding: 26px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="home.page.html" aria-label="London Earth Day home">
+      <img class="brand-mark" src="images/london-earth-day-logo.svg" alt="">
+      <span>London Earth Day</span>
+    </a>
+    <form class="site-search" action="https://www.google.com/search" method="get" role="search">
+      <input type="search" name="q" placeholder="Search environmental topics..." aria-label="Search the web for environmental topics" required>
+      <button type="submit">Search</button>
+    </form>
+    <a class="signup" href="signup.com/index.html">Sign up</a>
+    <nav aria-label="Main navigation">
+      <a href="home.page.html">Home</a>
+      <a href="environment.page.html">Environment</a>
+      <a href="solutions.html">Solutions</a>
+      <a href="event.page.html">Events</a>
+      <a class="active" href="donate.page.html" aria-current="page">Donate</a>
+      <a href="contact.page.html">Contact</a>
+      <a href="help.page.html">Help</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="donation-hero" aria-labelledby="page-title">
+      <div class="donation-copy">
+        <p class="eyebrow">People and planet, together</p>
+        <h1 id="page-title">Help protect people and planet</h1>
+        <p>
+          Supporting environmental charities helps protect nature and build a healthier future.
+          Choose to donate to Friends of the Earth and support their work for people and planet.
+        </p>
+      </div>
+      <div class="video-column">
+        <div class="video-frame">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/QQYgCxu988s"
+            title="One Earth - Environmental Short Film"
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+          ></iframe>
+        </div>
+        <section class="video-summary" aria-labelledby="video-summary-title">
+          <h2 id="video-summary-title">About the film</h2>
+          <p><cite>One Earth - Environmental Short Film</cite> reflects on our shared planet and the importance of caring for the natural world so it can be protected for future generations.</p>
+        </section>
+      </div>
+      <aside class="donation-card" aria-labelledby="charity-title">
+        <div class="charity-icon" aria-hidden="true">🌍</div>
+        <p class="charity-name">Friends of the Earth</p>
+        <h2 id="charity-title">Support their work</h2>
+        <p>Continue to the charity's donation page to choose how you'd like to give.</p>
+        <a
+          class="donate-button"
+          href="https://friendsoftheearth.uk/donate/protect-people-and-planet?utm_medium=cpc&amp;utm_source=bing&amp;utm_campaign=FC-002036_ig-generic-microsoft-ads&amp;utm_content=Generic-High-Performers-Phrase_Phrase_0426&amp;gclid=ee43ef8478701c536fb4848ace863295&amp;gclsrc=3p.ds&amp;gad_source=7&amp;gad_campaignid=23603256405&amp;msclkid=ee43ef8478701c536fb4848ace863295&amp;utm_term=environmental%20conservation"
+          target="_blank"
+          rel="noopener noreferrer"
+        >Donate to Friends of the Earth ↗</a>
+        <p class="external-note">This opens the Friends of the Earth website in a new tab.</p>
+      </aside>
+    </section>
+  </main>
+
+  <footer>© 2026 London Earth Day · People and planet, together</footer>
+</body>
+</html>
